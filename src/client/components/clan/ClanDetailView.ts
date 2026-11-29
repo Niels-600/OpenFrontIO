@@ -81,6 +81,7 @@ export class ClanDetailView extends LitElement {
   @state() private membersLoadInFlight = false;
   @state() private memberSearch = "";
   @state() private donateOpen = false;
+  @property({ type: Boolean }) openDonateOnLoad = false;
   @state() private boostOpen = false;
   private memberSearchDebounce: ReturnType<typeof setTimeout> | null = null;
   private memberLoadSeq = 0;
@@ -174,6 +175,18 @@ export class ClanDetailView extends LitElement {
   }
 
   protected updated() {
+    if (
+      this.openDonateOnLoad &&
+      !this.loading &&
+      this.selectedClan &&
+      this.myRole !== null
+    ) {
+      this.openDonateOnLoad = false;
+      this.donateOpen = true;
+      this.dispatchEvent(
+        new CustomEvent("donate-opened", { bubbles: true, composed: true }),
+      );
+    }
     if (this.allStatsExpanded) {
       this.querySelectorAll<ClanStatsBreakdown>("clan-stats-breakdown").forEach(
         (el) => el.setAllExpanded(true),

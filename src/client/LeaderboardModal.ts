@@ -193,9 +193,23 @@ export class LeaderboardModal extends BaseModal {
             event: CustomEvent<{ start: string; end: string }>,
           ) => this.handleClanDateRangeChange(event)}
         ></leaderboard-clan-table>
-        <leaderboard-tribe-table
-          class=${this.activeTab === "tribes" ? "h-full" : "hidden"}
-        ></leaderboard-tribe-table>
+        <div
+          class=${this.activeTab === "tribes" ? "h-full flex flex-col" : "hidden"}
+        >
+          <div class="flex justify-center px-4 py-4">
+            <button
+              class="px-8 py-3 text-sm font-bold text-white uppercase tracking-wider bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 rounded-xl shadow-lg transition-all cursor-pointer"
+              @click=${() => {
+                window.location.hash = "#modal=store&tab=tribes";
+              }}
+            >
+              ${translateText("leaderboard_modal.tribes_get_name")}
+            </button>
+          </div>
+          <leaderboard-tribe-table
+            class="flex-1 min-h-0"
+          ></leaderboard-tribe-table>
+        </div>
       </div>
     `;
   }

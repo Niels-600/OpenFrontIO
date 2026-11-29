@@ -83,6 +83,7 @@ export class ClanModal extends BaseModal {
   // sent the player there, else the default. Reset whenever a detail tab is
   // entered, so only that one navigation lands on Payouts.
   @state() private donationsInitialMode: DonationsMode = "recent";
+  @state() private donateOnOpen = false;
   @state() private loading = false;
   // No session: the map and Browse still work; My Clans asks to sign in and
   // the detail view offers sign-in instead of Join.
@@ -513,6 +514,10 @@ export class ClanModal extends BaseModal {
         return html`<clan-donations-view
           .clanTag=${this.selectedClanTag}
           .initialMode=${this.donationsInitialMode}
+          @donate=${() => {
+            this.donateOnOpen = true;
+            this.setActiveTab("overview");
+          }}
           @view-profile=${(e: CustomEvent<{ publicId: string }>) =>
             this.openPlayerProfile(e.detail.publicId)}
         ></clan-donations-view>`;
@@ -543,6 +548,8 @@ export class ClanModal extends BaseModal {
         .myClanRoles=${this.myClanRoles}
         .myPendingRequests=${this.myPendingRequests}
         .detailTab=${this.activeTab === "members" ? "members" : "overview"}
+        .openDonateOnLoad=${this.donateOnOpen}
+        @donate-opened=${() => (this.donateOnOpen = false)}
         .cachedDetail=${
           this.detailCache?.tag === this.selectedClanTag
             ? this.detailCache

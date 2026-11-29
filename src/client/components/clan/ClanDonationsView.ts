@@ -253,6 +253,17 @@ export class ClanDonationsView extends LitElement {
       ? MODE_TABS
       : MODE_TABS.filter((t) => t.key !== "payouts");
     return html`<div class="space-y-3">
+      <div class="flex justify-end">
+        <button
+          class="px-4 py-2 text-xs font-bold text-white uppercase tracking-wider bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 rounded-xl transition-all border border-white/5 cursor-pointer"
+          @click=${() =>
+            this.dispatchEvent(
+              new CustomEvent("donate", { bubbles: true, composed: true }),
+            )}
+        >
+          ${translateText("clan_modal.donate")}
+        </button>
+      </div>
       ${this.renderTabs(
         modeTabs,
         this.mode,
